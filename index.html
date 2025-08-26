@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गणपति की शुभकामनाएं</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Yatra+One&display=swap');
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            text-align: center;
+            background: radial-gradient(circle, #ff9a2a, #e85a19, #a5120a);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            overflow-x: hidden; /* क्षैतिज स्क्रॉल को रोकें */
+            overflow-y: auto; /* जरूरत पड़ने पर वर्टिकल स्क्रॉल की अनुमति दें */
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        h1 {
+            font-family: 'Yatra One', cursive;
+            font-size: 2.5em; /* छोटे स्क्रीन के लिए थोड़ा छोटा */
+            color: #ffffff;
+            text-shadow: 3px 3px 5px #a5120a;
+            margin-bottom: 20px;
+        }
+
+        .ganapati-gif {
+            max-width: 90%;
+            max-height: 50vh; /* ऊंचाई को थोड़ा समायोजित किया */
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 25px 5px #ffd700;
+            object-fit: contain;
+            border: 2px solid #fff5;
+        }
+        
+        #fromNameDisplay {
+            margin-top: 20px;
+            font-size: 1.4em;
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            min-height: 1.5em;
+        }
+
+        .share-button-container {
+            padding: 15px 0;
+        }
+
+        .share-button {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            padding: 12px 25px;
+            border: 1px solid #fff7;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .share-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+        
+        .share-button img {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        #ad-container {
+            padding-top: 15px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(circle, #fff, #ffd700, transparent);
+            border-radius: 50%;
+            animation: burst 1s ease-out forwards;
+            z-index: -1;
+        }
+
+        @keyframes burst {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(25); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <h1>गणपति बप्पा मोरया</h1>
+        
+        <!-- *** सुधार #2: यहाँ class="ganapati-gif" जोड़ा गया है *** -->
+        <img src="Ganapati.gif" alt="गणपति एनीमेशन" class="ganapati-gif">
+        
+        <div id="fromNameDisplay"></div>
+        
+        <div class="share-button-container">
+            <button class="share-button" id="shareBtn">
+                <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="Share Icon">
+                शेयर करें
+            </button>
+        </div>
+    </div>
+    
+    <div id="ad-container">
+        <!-- आपका विज्ञापन कोड यहाँ -->
+    </div>
+
+    <script>
+        window.onload = function() {
+            createFireworks();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+
+            if (senderName) {
+                const h1 = document.querySelector('h1');
+                const decodedName = decodeURIComponent(senderName);
+                // *** सुधार #1: यहाँ बैकटिक्स (`) का उपयोग किया गया है ***
+                h1.innerText = `${decodedName} की तरफ से शुभकामनाएं!`;
+            }
+        };
+
+        const shareButton = document.getElementById('shareBtn');
+        const fromNameDisplay = document.getElementById('fromNameDisplay');
+
+        shareButton.addEventListener('click', async () => {
+            const name = prompt("अपना नाम लिखें:");
+
+            let shareableLink = window.location.origin + window.location.pathname;
+            let shareText = "गणेश चतुर्थी की हार्दिक शुभकामनाएं!";
+
+            if (name && name.trim() !== "") {
+                const trimmedName = name.trim();
+                const encodedName = encodeURIComponent(trimmedName);
+                
+                // *** सुधार #1: यहाँ बैकटिक्स (`) का उपयोग किया गया है ***
+                fromNameDisplay.innerText = `From: ${trimmedName}`;
+                shareableLink = `${shareableLink}?name=${encodedName}`;
+                shareText = `${trimmedName} की तरफ से आपको गणेश चतुर्थी की शुभकामनाएं!`;
+            } else {
+                fromNameDisplay.innerText = "";
+            }
+
+            const shareData = {
+                title: 'गणेश चतुर्थी की शुभकामनाएं',
+                text: shareText,
+                url: shareableLink
+            };
+            
+            // Web Share API का उपयोग करें
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.error("शेयर करने में त्रुटि हुई: ", err);
+                }
+            } else {
+                // Fallback अगर ब्राउज़र शेयरिंग सपोर्ट नहीं करता
+                alert("आपका ब्राउज़र सीधे शेयरिंग का समर्थन नहीं करता है। लिंक कॉपी करने का प्रयास करें।");
+            }
+        });
+        
+        function createFireworks() {
+            setInterval(() => {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                // *** सुधार #1: यहाँ बैकटिक्स (`) का उपयोग किया गया है ***
+                firework.style.left = `${x}px`;
+                firework.style.top = `${y}px`;
+                
+                document.body.appendChild(firework);
+
+                setTimeout(() => {
+                    firework.remove();
+                }, 1200);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
